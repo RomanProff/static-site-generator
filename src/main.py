@@ -1,6 +1,7 @@
 from textnode import TextNode, TextType
 from copy_function import copy_static_to_public, copy_contents
 from generate_page import *
+import sys
 
 def main():
     '''
@@ -19,8 +20,9 @@ def main():
     
     generate_page("content/index.md", "template.html", "public/index.html")
     '''
-    copy_static_to_public("static", "public")
-    generate_pages_recursive("content", "template.html", "public")
+    basepath = sys.argv[1] if len(sys.argv) > 1 else "/"
+    copy_static_to_public("static", "docs")
+    generate_pages_recursive("content", "template.html", "docs", basepath)
 
 if __name__ == "__main__":
     main()
